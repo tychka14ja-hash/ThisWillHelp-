@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>System Alert</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:#000;
+    color:white;
+    overflow:hidden;
+}
+.topbar{
+    background:#c40000;
+    padding:14px;
+    text-align:center;
+    font-size:22px;
+    font-weight:bold;
+}
+.screen{
+    padding:20px;
+    text-align:center;
+}
+.icon{
+    font-size:70px;
+    margin-top:30px;
+}
+h1{
+    color:#ff3b3b;
+    font-size:30px;
+}
+.msg{
+    font-size:20px;
+    line-height:1.5;
+    margin-top:20px;
+}
+.count{
+    font-size:60px;
+    color:#00ff66;
+    margin:25px 0;
+    font-weight:bold;
+}
+.button{
+    background:#ff0000;
+    color:white;
+    padding:18px;
+    border-radius:12px;
+    font-size:22px;
+    margin-top:25px;
+    animation:pulse 0.8s infinite alternate;
+}
+.small{
+    margin-top:18px;
+    color:#aaa;
+    font-size:14px;
+}
+#end{
+    display:none;
+    margin-top:35vh;
+    font-size:42px;
+    color:#00ff66;
+    text-align:center;
+}
+@keyframes pulse{
+    from{transform:scale(1);}
+    to{transform:scale(1.05);}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">⚠ SYSTEM WARNING ⚠</div>
+
+<div class="screen" id="fake">
+    <div class="icon">📱</div>
+    <h1>Telefon přetížen!</h1>
+
+    <div class="msg">
+        Detekováno podezřelé množství memů.<br>
+        Optimalizace systému za:
+    </div>
+
+    <div class="count" id="timer">60</div>
+
+    <div class="button">ČISTIT SYSTÉM</div>
+    <div class="small">Doporučeno okamžitě</div>
+</div>
+
+<div id="end">
+ Hustý co? 
+</div>
+
+<script>
+let t = 60;
+const timer = document.getElementById("timer");
+
+const x = setInterval(()=>{
+    t--;
+    timer.innerText = t;
+
+    if(t <= 0){
+        clearInterval(x);
+        document.getElementById("fake").style.display = "none";
+        document.getElementById("end").style.display = "block";
+    }
+},1000);
+</script>
+
+</body>
+</html>
